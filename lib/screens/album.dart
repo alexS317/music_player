@@ -42,7 +42,7 @@ class AlbumScreen extends ConsumerWidget {
                 SizedBox(height: 8),
                 ElevatedButton.icon(
                   onPressed: () => playShuffle(audioController, songs),
-                  icon: Icon(Icons.shuffle_rounded),
+                  icon: const Icon(Icons.shuffle_rounded, size: 20),
                   label: Text('Shuffle', style: TextStyle(fontSize: 16.0)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Theme.of(context).colorScheme.primary,
@@ -61,7 +61,7 @@ class AlbumScreen extends ConsumerWidget {
                         onTap: () =>
                             playSong(audioController, songs, currentIndex),
                         title: Text(
-                          song.displayName.split('.').first,
+                          song.displayNameWOExt,
                           overflow: TextOverflow.ellipsis,
                         ),
                         subtitle: Text(
@@ -91,7 +91,7 @@ class AlbumScreen extends ConsumerWidget {
                                   context,
                                 ).colorScheme.primaryContainer,
                               ),
-                              child: Icon(Icons.music_note_rounded, size: 40),
+                              child: const Icon(Icons.music_note_rounded),
                             ),
                           ],
                         ),

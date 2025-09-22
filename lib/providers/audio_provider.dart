@@ -23,7 +23,18 @@ class AudioController {
     int index = 0,
   }) async {
     final playList = songs
-        .map((song) => AudioSource.file(song.data, tag: {'title': song.title}))
+        .map(
+          (song) => AudioSource.file(
+            song.data,
+            tag: {
+              'id': song.id,
+              'title': song.displayNameWOExt,
+              'artist': song.artist,
+              'album': song.album,
+              'duration': song.duration,
+            },
+          ),
+        )
         .toList();
     await player.setAudioSources(
       playList,

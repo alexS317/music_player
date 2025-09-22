@@ -23,7 +23,7 @@ class HomeScreen extends ConsumerWidget {
                   onPressed: ref
                       .read(albumsProvider.notifier)
                       .pickFolderAndReload,
-                  child: Text('Select music folder'),
+                  child: const Text('Select music folder'),
                 ),
               ],
             );
@@ -41,14 +41,13 @@ class HomeScreen extends ConsumerWidget {
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (context) =>
-                          AlbumScreen(album: album),
+                      builder: (context) => AlbumScreen(album: album),
                     ),
                   );
                 },
                 title: Text(album.title),
                 subtitle: Text('${album.songs.length} Songs'),
-                leading: Icon(Icons.folder, size: 40),
+                leading: const Icon(Icons.folder_rounded),
               );
             },
           );

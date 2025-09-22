@@ -24,11 +24,17 @@ class MyApp extends StatelessWidget {
       );
       return ThemeData(
         colorScheme: colorScheme,
-        appBarTheme: AppBarThemeData(
+        appBarTheme: AppBarThemeData().copyWith(
           backgroundColor: colorScheme.primary,
           foregroundColor: colorScheme.onPrimary,
         ),
-        listTileTheme: ListTileThemeData(iconColor: colorScheme.primary),
+        listTileTheme: ListTileThemeData().copyWith(
+          iconColor: colorScheme.primary,
+        ),
+        iconTheme: IconThemeData().copyWith(
+          color: colorScheme.onPrimaryContainer,
+          size: 40,
+        ),
         useMaterial3: true,
       );
     }
