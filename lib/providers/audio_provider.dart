@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:just_audio_background/just_audio_background.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 
 final audioControllerProvider = Provider<AudioController>((ref) {
@@ -26,13 +27,13 @@ class AudioController {
         .map(
           (song) => AudioSource.file(
             song.data,
-            tag: {
-              'id': song.id,
-              'title': song.displayNameWOExt,
-              'artist': song.artist,
-              'album': song.album,
-              'duration': song.duration,
-            },
+            tag: MediaItem(
+              id: song.id.toString(),
+              title: song.displayNameWOExt,
+              artist: song.artist,
+              album: song.album,
+              duration: Duration(milliseconds: song.duration ?? 0),
+            ),
           ),
         )
         .toList();

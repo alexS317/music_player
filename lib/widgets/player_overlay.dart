@@ -2,6 +2,7 @@ import 'package:audio_video_progress_bar/audio_video_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:just_audio_background/just_audio_background.dart';
 import 'package:music_player/providers/audio_provider.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 
@@ -51,7 +52,7 @@ class _PlayerOverlay extends ConsumerState<PlayerOverlay> {
     }
 
     Widget selectCoverArtwork() {
-      int id = (currentSong?.tag as Map)['id'];
+      int id = int.parse((currentSong?.tag as MediaItem).id);
 
       return QueryArtworkWidget(
         id: id,
@@ -71,14 +72,15 @@ class _PlayerOverlay extends ConsumerState<PlayerOverlay> {
       stream: sequenceStateStream,
       builder: (context, snapshot) {
         currentSong = snapshot.data?.currentSource;
+        final tag = currentSong?.tag;
         String title = '';
-        String album = '';
-        String artist = '';
+        String album = 'Unknown Album';
+        String artist = 'Unknown Artist';
 
-        if (currentSong?.tag is Map) {
-          title = (currentSong?.tag as Map)['title'] ?? 'Unknown Title';
-          album = (currentSong?.tag as Map)['album'] ?? 'Unknown Album';
-          artist = (currentSong?.tag as Map)['artist'] ?? 'Unknown Artist';
+        if (tag is MediaItem) {
+          title = tag.title;
+          album = tag.album ?? 'Unknown Album';
+          artist = tag.artist ?? 'Unknown Artist';
         }
 
         if (isFullScreen) {
@@ -156,10 +158,8 @@ class _PlayerOverlay extends ConsumerState<PlayerOverlay> {
                               final position = snapshot.data ?? Duration.zero;
                               Duration duration = Duration.zero;
 
-                              if (currentSong?.tag is Map) {
-                                int time =
-                                    (currentSong?.tag as Map)['duration'] ?? 0;
-                                duration = Duration(milliseconds: time);
+                              if (currentSong?.tag is MediaItem) {
+                                duration = currentSong?.tag.duration;
                               }
 
                               return ProgressBar(
