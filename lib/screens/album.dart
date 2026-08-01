@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:music_player/models/album.dart';
 import 'package:music_player/providers/audio_provider.dart';
-import 'package:on_audio_query_pluse/on_audio_query.dart';
+import 'package:device_audio_query/device_audio_query.dart';
 
 class AlbumScreen extends ConsumerWidget {
   const AlbumScreen({super.key, required this.album});
@@ -61,7 +61,7 @@ class AlbumScreen extends ConsumerWidget {
                         onTap: () =>
                             playSong(audioController, songs, currentIndex),
                         title: Text(
-                          song.displayNameWOExt,
+                          song.title,
                           overflow: TextOverflow.ellipsis,
                         ),
                         subtitle: Text(

@@ -5,8 +5,9 @@ import 'package:external_path/external_path.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:music_player/models/album.dart';
+import 'package:music_player/providers/audio_query_provider.dart';
 import 'package:music_player/services/user_settings.dart';
-import 'package:on_audio_query_pluse/on_audio_query.dart';
+import 'package:device_audio_query/device_audio_query.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 final albumsProvider = AsyncNotifierProvider<AlbumsNotifier, List<Album>?>(
@@ -14,7 +15,7 @@ final albumsProvider = AsyncNotifierProvider<AlbumsNotifier, List<Album>?>(
 );
 
 class AlbumsNotifier extends AsyncNotifier<List<Album>?> {
-  final _audioQuery = OnAudioQuery();
+  DeviceAudioQuery get _audioQuery => ref.read(audioQueryProvider);
   final _userSettings = UserSettings();
 
   @override

@@ -43,7 +43,7 @@ dependencies:
   intl: ^0.20.2
   audio_video_progress_bar: ^2.0.3
   just_audio_background: ^0.0.1-beta.17
-  on_audio_query_pluse: ^3.0.7
+  device_audio_query: ^0.0.2
 
 
 dev_dependencies:

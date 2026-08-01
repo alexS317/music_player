@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:on_audio_query_pluse/on_audio_query.dart';
+import 'package:device_audio_query/device_audio_query.dart';
 
 class Album {
   final String title;

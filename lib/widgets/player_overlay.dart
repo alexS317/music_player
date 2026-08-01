@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:music_player/providers/audio_provider.dart';
-import 'package:on_audio_query_pluse/on_audio_query.dart';
+import 'package:device_audio_query/device_audio_query.dart';
+import 'package:music_player/providers/audio_query_provider.dart';
 
 class PlayerOverlay extends ConsumerStatefulWidget {
   const PlayerOverlay({super.key});
@@ -26,6 +27,7 @@ class _PlayerOverlay extends ConsumerState<PlayerOverlay> {
 
   @override
   Widget build(BuildContext context) {
+    final audioQuery = ref.watch(audioQueryProvider);
     final audioController = ref.watch(audioControllerProvider);
     final sequenceStateStream = audioController.player.sequenceStateStream;
 
@@ -52,19 +54,33 @@ class _PlayerOverlay extends ConsumerState<PlayerOverlay> {
     }
 
     Widget selectCoverArtwork() {
-      int id = int.parse((currentSong?.tag as MediaItem).id);
+      final int id = int.parse((currentSong?.tag as MediaItem).id);
+      final double size = MediaQuery.sizeOf(context).width * 0.8;
 
-      return QueryArtworkWidget(
-        id: id,
-        type: ArtworkType.AUDIO,
-        format: ArtworkFormat.PNG,
-        quality: 100,
-        artworkHeight: (MediaQuery.sizeOf(context).width * 0.8),
-        artworkWidth: (MediaQuery.sizeOf(context).width * 0.8),
-        nullArtworkWidget: Icon(
-          Icons.music_note_rounded,
-          size: MediaQuery.sizeOf(context).width * 0.8,
+      return FutureBuilder(
+        future: audioQuery.queryArtwork(
+          id: id,
+          type: ArtworkType.audio,
+          size: 1000,
         ),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.done &&
+              snapshot.hasData) {
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Image.memory(
+                snapshot.data!,
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+              ),
+            );
+          }
+          return Icon(
+            Icons.music_note_rounded,
+            size: MediaQuery.sizeOf(context).width * 0.8,
+          );
+        },
       );
     }
 
