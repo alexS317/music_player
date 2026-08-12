@@ -6,9 +6,9 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:music_player/models/album.dart';
 import 'package:music_player/providers/audio_query_provider.dart';
+import 'package:music_player/services/permissions.dart';
 import 'package:music_player/services/user_settings.dart';
 import 'package:device_audio_query/device_audio_query.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 final albumsProvider = AsyncNotifierProvider<AlbumsNotifier, List<Album>?>(
   AlbumsNotifier.new,
@@ -17,10 +17,11 @@ final albumsProvider = AsyncNotifierProvider<AlbumsNotifier, List<Album>?>(
 class AlbumsNotifier extends AsyncNotifier<List<Album>?> {
   DeviceAudioQuery get _audioQuery => ref.read(audioQueryProvider);
   final _userSettings = UserSettings();
+  final _permissions = Permissions();
 
   @override
   Future<List<Album>?> build() async {
-    if (!await _hasAudioPermission()) return null;
+    if (!await _permissions.hasAudioPermission()) return null;
 
     final baseFolder = await _getBaseFolder();
     if (baseFolder == null) return null;
@@ -65,15 +66,9 @@ class AlbumsNotifier extends AsyncNotifier<List<Album>?> {
     return await dir.exists() ? dir : null;
   }
 
-  Future<bool> _hasAudioPermission() async {
-    if (await Permission.audio.isGranted) return true;
-    final status = await Permission.audio.request();
-    return status.isGranted;
-  }
-
   Future<void> refresh() async {
     state = const AsyncValue.loading();
-    if (!await _hasAudioPermission()) {
+    if (!await _permissions.hasAudioPermission()) {
       state = const AsyncValue.data(null);
       return;
     }

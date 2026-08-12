@@ -37,6 +37,7 @@ class AudioController {
           ),
         )
         .toList();
+
     await player.setAudioSources(
       playList,
       initialIndex: shuffled ? Random().nextInt(playList.length) : index,
